@@ -156,20 +156,28 @@ socket.on("pergunta", ({pergunta, alternativas, tema, rodada}) => {
   perguntaEl.classList.add("pergunta-ativa");
 
   // 2. MOSTRA BOTÕES DE RESPOSTA (A B C D clicáveis)
+  // 2. CRIA BOTÕES COM O TEXTO DAS ALTERNATIVAS
   const respostasEl = document.getElementById("respostas");
-  respostasEl.style.display = "block";
+
+  respostasEl.innerHTML = "";
+  respostasEl.style.display = "grid";
   respostasEl.classList.remove("hidden");
-  
+
+  alternativas.forEach((alt, i) => {
+    const letra = String.fromCharCode(65 + i);
+
+    const botao = document.createElement("button");
+    botao.className = "btn-opcao";
+    botao.textContent = alt;
+    botao.disabled = false;
+
+    botao.onclick = () => responder(letra);
+
+    respostasEl.appendChild(botao);
+  });
+
   // 3. ESCONDE RANKING
   document.getElementById("ranking").classList.add("hidden");
-
-  // 4. ATIVA BOTÕES
-  setTimeout(() => {
-    document.querySelectorAll(".btn-opcao").forEach(btn => {
-      btn.disabled = false;
-      console.log("🔘 Botão ativado:", btn.textContent);
-    });
-  }, 100);
   
   // 5. TIMER
   document.getElementById("timer").style.display = "block";
