@@ -139,21 +139,18 @@ socket.on("pergunta", ({pergunta, alternativas, tema, rodada}) => {
     </div>
   `;
   
-  // ✅ ALTERNATIVAS BONITAS (uma embaixo da outra)
-  const alternativasDiv = alternativas.map((alt, i) => 
-    `<div class="alternativa-pergunta" data-letra="${String.fromCharCode(65+i)}">
-      ${alt}
-    </div>`
-  ).join('');
   
-  // 🎨 MONTA TUDO JUNTINHO
+  /* 🎨 MONTA TUDO JUNTINHO
   perguntaEl.innerHTML = temaDiv + perguntaDiv + `
     <div class="alternativas-pergunta">
       ${alternativasDiv}
     </div>
   `;
+  */
+  perguntaEl.innerHTML = temaDiv + perguntaDiv;
+perguntaEl.classList.add("pergunta-ativa");
   
-  perguntaEl.classList.add("pergunta-ativa");
+
 
   // 2. MOSTRA BOTÕES DE RESPOSTA (A B C D clicáveis)
   // 2. CRIA BOTÕES COM O TEXTO DAS ALTERNATIVAS
